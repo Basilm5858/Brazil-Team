@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇧🇷 منتخب البرازيل - تحدي الفرز</title>
+  <meta name="description" content="تحدي تفاعلي من جمعية رسالة: اختبر معلوماتك عن منتخب البرازيل وفرز الملابس، واحصل على لقب لاعب رسمي وشهادة تقدير." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+
+    <div class="topbar">
+      <span class="flag">🇧🇷</span>
+      <span class="eyebrow">SELEÇÃO QUIZ — جمعية رسالة</span>
+    </div>
+
+    <!-- ============ شاشة 1: البداية ============ -->
+    <section class="screen active" id="screen-start">
+      <h1 class="hero-title">منتخب <span>البرازيل</span><br />تحدي الفرز</h1>
+      <p class="hero-subtitle">جاوب صح في 50% على الأقل من الأسئلة، وانضم رسميًا لتشكيلة فرز الملابس 👕⚽</p>
+
+      <div class="crest-wrap">
+        <div class="crest-glow"></div>
+        <img
+          id="heroPhoto"
+          src="assets/images/neymar.png"
+          alt=""
+          onerror="this.style.display='none'"
+        />
+        <svg class="stadium-silhouette" viewBox="0 0 300 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0,80 Q150,-10 300,80 Z" fill="#04200f"/>
+          <circle cx="20" cy="40" r="3" fill="#ffd400" opacity="0.8"/>
+          <circle cx="60" cy="18" r="3" fill="#ffd400" opacity="0.8"/>
+          <circle cx="110" cy="6" r="3" fill="#ffd400" opacity="0.9"/>
+          <circle cx="150" cy="2" r="3.5" fill="#ffd400"/>
+          <circle cx="190" cy="6" r="3" fill="#ffd400" opacity="0.9"/>
+          <circle cx="240" cy="18" r="3" fill="#ffd400" opacity="0.8"/>
+          <circle cx="280" cy="40" r="3" fill="#ffd400" opacity="0.8"/>
+        </svg>
+        <svg class="crest-badge" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار تحدي منتخب البرازيل">
+          <circle cx="100" cy="100" r="96" fill="#ffd400"/>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#0e1f14" stroke-width="3"/>
+          <circle cx="100" cy="100" r="80" fill="#006b3c"/>
+          <circle cx="100" cy="100" r="62" fill="#1b3f8b"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#ffd400" stroke-width="2" opacity="0.5"/>
+
+          <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(39,67) scale(0.85)"/>
+          <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(66,42) scale(0.85)"/>
+          <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(100,32) scale(0.95)"/>
+          <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(134,42) scale(0.85)"/>
+          <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(161,67) scale(0.85)"/>
+
+          <text x="100" y="122" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="64" fill="#fff7e3">10</text>
+
+          <rect x="28" y="148" width="144" height="30" rx="15" fill="#06150d" opacity="0.88"/>
+          <text x="100" y="169" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="15" fill="#ffd400" letter-spacing="2">SELEÇÃO</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="nameInput">اكتب اسمك للانضمام للتحدي</label>
+        <input
+          type="text"
+          id="nameInput"
+          class="name-input"
+          placeholder="مثال: محمد أحمد"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <p class="field-hint" id="nameHint"></p>
+
+        <button type="button" class="btn btn-primary" id="startBtn">ابدأ التحدي ⚽</button>
+      </div>
+    </section>
+
+    <!-- ============ شاشة 2: الأسئلة ============ -->
+    <section class="screen" id="screen-quiz">
+      <div class="scoreboard">
+        <div class="scoreboard-row">
+          <span class="category-pill" id="categoryPill">⚽ سؤال برازيل</span>
+          <span class="led-counter" id="ledCounter">1/20</span>
+        </div>
+        <div class="led-track" id="ledTrack"></div>
+      </div>
+
+      <div class="question-card">
+        <p class="question-text" id="questionText">نص السؤال</p>
+        <div class="options-grid" id="optionsGrid"></div>
+        <p class="feedback-line" id="feedbackLine"></p>
+      </div>
+    </section>
+
+    <!-- ============ شاشة 3: النتيجة ============ -->
+    <section class="screen" id="screen-result">
+      <div class="result-card">
+        <div id="resultIcon"></div>
+        <h2 class="result-headline" id="resultHeadline">النتيجة</h2>
+        <div class="jersey-score" id="jerseyScore">0%</div>
+        <p class="result-text" id="resultText"></p>
+        <p class="result-breakdown" id="resultBreakdown"></p>
+        <div class="result-actions" id="resultActions"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">صُنع بـ 💛💚 لأنشطة التطوع · جمعية رسالة</p>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

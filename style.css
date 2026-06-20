@@ -1,0 +1,792 @@
+/* =========================================================
+   style.css — تحدي منتخب البرازيل لفرز الملابس
+   هوية بصرية: "لوحة الملعب" (Stadium Scoreboard)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  /* ===== الألوان ===== */
+  --canary: #ffd400;
+  --canary-deep: #f0b400;
+  --selecao-green: #006b3c;
+  --selecao-green-light: #0a8a4f;
+  --pitch-dark: #06301d;
+  --pitch-darker: #021a0f;
+  --confed-blue: #1b3f8b;
+  --confed-blue-light: #2e58b8;
+  --cream: #fff7e3;
+  --cream-dim: #fbedc8;
+  --ink: #0e1f14;
+  --ink-soft: #2b3a2f;
+  --danger: #e2483b;
+  --success: #1fae5f;
+  --white: #ffffff;
+
+  /* ===== الخطوط ===== */
+  --font-display: 'Lalezar', 'Tajawal', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+
+  /* ===== ظلال ومسافات ===== */
+  --shadow-card: 0 18px 40px rgba(2, 26, 15, 0.45);
+  --shadow-btn: 0 8px 18px rgba(0, 0, 0, 0.25);
+  --radius-lg: 26px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+
+/* ===== إعادة ضبط عامة ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  min-height: 100vh;
+  background-color: var(--pitch-dark);
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(255, 212, 0, 0.16), transparent 38%),
+    radial-gradient(circle at 84% 92%, rgba(27, 63, 139, 0.28), transparent 42%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 40px,
+      transparent 40px,
+      transparent 80px
+    ),
+    linear-gradient(180deg, var(--pitch-dark) 0%, var(--pitch-darker) 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* وهج أضواء الملعب العلوية */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 247, 227, 0.35), transparent 65%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floodlight-pulse 6s ease-in-out infinite;
+}
+body::before { left: -100px; animation-delay: 0s; }
+body::after { right: -100px; animation-delay: 1.4s; }
+
+@keyframes floodlight-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--canary);
+  color: var(--ink);
+}
+
+/* تركيز واضح لإمكانية الوصول */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--canary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ===== الحاوية العامة ===== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== الشريط العلوي / الهوية ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.topbar .flag {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: var(--canary);
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 212, 0, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ===== الشاشات ===== */
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  animation: screen-in 0.5s ease both;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============ شاشة البداية ============ */
+.hero-title {
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--cream);
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.25;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.hero-title span {
+  color: var(--canary);
+}
+
+.hero-subtitle {
+  text-align: center;
+  color: rgba(255, 247, 227, 0.75);
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: -8px;
+}
+
+/* شارة اللاعب / الكريست */
+.crest-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 6px auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crest-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 0, 0.35), transparent 70%);
+  filter: blur(8px);
+  animation: floodlight-pulse 4s ease-in-out infinite;
+}
+
+.crest-wrap img,
+.crest-wrap svg.crest-badge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
+  z-index: 2;
+}
+
+.stadium-silhouette {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  width: 230px;
+  height: 62px;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+#heroPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--canary);
+  z-index: 3;
+  box-shadow: 0 14px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* بطاقة الإدخال */
+.card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 5px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--selecao-green) 0 8px,
+    transparent 8px 16px
+  );
+  border-radius: 0 4px 4px 0;
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.name-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(14, 31, 20, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.name-input:focus {
+  border-color: var(--selecao-green);
+  box-shadow: 0 0 0 4px rgba(0, 107, 60, 0.12);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+.field-hint.error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ===== أزرار ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--canary) 0%, var(--canary-deep) 100%);
+  color: var(--ink);
+  margin-top: 18px;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--selecao-green);
+  color: var(--cream);
+}
+
+.btn-secondary:hover {
+  background: var(--selecao-green-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(255, 247, 227, 0.5);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  border-color: var(--canary);
+  color: var(--canary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--selecao-green);
+  border: 2px solid rgba(0, 107, 60, 0.3);
+  box-shadow: none;
+  font-size: 16px;
+  padding: 12px 20px;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 107, 60, 0.08);
+  border-color: var(--selecao-green);
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* ============ شاشة الأسئلة ============ */
+
+.scoreboard {
+  background: linear-gradient(180deg, #0a3e26, #052414);
+  border: 1px solid rgba(255, 212, 0, 0.25);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2), var(--shadow-card);
+}
+
+.scoreboard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.category-pill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 212, 0, 0.15);
+  color: var(--canary);
+  border: 1px solid rgba(255, 212, 0, 0.4);
+}
+
+.category-pill.cat-sorting {
+  background: rgba(46, 88, 184, 0.22);
+  color: #9db8ff;
+  border-color: rgba(46, 88, 184, 0.5);
+}
+
+.led-counter {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--canary);
+  background: #021a0f;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 212, 0, 0.3);
+  min-width: 68px;
+  text-align: center;
+}
+
+/* شريط التقدم - أنماط LED */
+.led-track {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  height: 10px;
+}
+
+.led-segment {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.led-segment.lit {
+  background: var(--canary);
+  box-shadow: 0 0 6px rgba(255, 212, 0, 0.8);
+}
+
+.led-segment.lit.lit-sorting {
+  background: #4f7bdc;
+  box-shadow: 0 0 6px rgba(79, 123, 220, 0.8);
+}
+
+/* بطاقة السؤال */
+.question-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.question-text {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 420px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-btn {
+  background: var(--white);
+  border: 2px solid rgba(14, 31, 20, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  line-height: 1.4;
+}
+
+.option-btn:hover:not([disabled]) {
+  border-color: var(--selecao-green);
+  transform: translateY(-2px);
+}
+
+.option-btn.correct {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--white);
+  animation: pop 0.3s ease;
+}
+
+.option-btn.wrong {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--white);
+  animation: shake 0.4s ease;
+}
+
+.option-btn[disabled] {
+  cursor: not-allowed;
+}
+
+.option-btn[disabled]:not(.correct):not(.wrong) {
+  opacity: 0.55;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.feedback-line {
+  margin-top: 14px;
+  min-height: 22px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.feedback-line.is-correct { color: var(--success); }
+.feedback-line.is-wrong { color: var(--danger); }
+
+/* ============ شاشة النتيجة ============ */
+
+.result-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 32px 22px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-trophy {
+  width: 96px;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.25));
+  animation: trophy-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes trophy-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+.result-headline {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--selecao-green);
+  margin-top: 6px;
+}
+
+.jersey-score {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 1;
+  color: var(--canary-deep);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink);
+  margin: 12px 0;
+}
+
+.result-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.result-text strong {
+  color: var(--selecao-green);
+}
+
+.result-breakdown {
+  display: inline-flex;
+  gap: 18px;
+  margin: 14px 0 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* قماش الكنفاس للكونفيتي */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* تذييل */
+.footer-note {
+  text-align: center;
+  color: rgba(255, 247, 227, 0.55);
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* ===========================================================
+   شهادة التقدير — certificate.html
+   =========================================================== */
+
+.cert-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  gap: 22px;
+}
+
+.certificate {
+  width: 100%;
+  max-width: 640px;
+  background: var(--cream);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  padding: 38px 30px 30px;
+  position: relative;
+  text-align: center;
+  border: 10px solid var(--selecao-green);
+  outline: 3px solid var(--canary);
+  outline-offset: -22px;
+}
+
+.certificate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, transparent 48%, rgba(0,107,60,0.05) 50%, transparent 52%);
+  pointer-events: none;
+}
+
+.cert-ribbon {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: var(--selecao-green);
+  text-transform: uppercase;
+}
+
+.cert-crest {
+  width: 86px;
+  margin: 10px auto 6px;
+}
+
+.cert-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--ink);
+  margin: 10px 0 2px;
+}
+
+.cert-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.cert-given-to {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.cert-name {
+  font-family: var(--font-display);
+  font-size: 38px;
+  color: var(--selecao-green);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 3px dashed var(--canary-deep);
+  display: inline-block;
+  min-width: 70%;
+  word-break: break-word;
+}
+
+.cert-role {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.cert-role strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--confed-blue);
+  margin-top: 4px;
+}
+
+.cert-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  margin: 16px auto 0;
+  max-width: 420px;
+}
+
+.cert-seal {
+  font-size: 26px;
+  margin-top: 18px;
+  letter-spacing: 6px;
+}
+
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(14,31,20,0.25);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.cert-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  body::before, body::after { display: none; }
+  .cert-actions, .footer-note, .topbar { display: none !important; }
+  .cert-page { padding: 0; }
+  .certificate { box-shadow: none; }
+}
+
+/* ===== شارة عامة صغيرة (مستخدمة في الكريست svg) ===== */
+.tiny-flag {
+  font-size: 18px;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شهادة تقدير - لاعب منتخب البرازيل</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell cert-page">
+
+    <div class="topbar">
+      <span class="flag">🇧🇷</span>
+      <span class="eyebrow">SELEÇÃO QUIZ — جمعية رسالة</span>
+    </div>
+
+    <div class="certificate" id="certificate">
+      <p class="cert-ribbon">شهادة تقدير</p>
+
+      <svg class="cert-crest" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار منتخب البرازيل">
+        <circle cx="100" cy="100" r="96" fill="#ffd400"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#0e1f14" stroke-width="3"/>
+        <circle cx="100" cy="100" r="80" fill="#006b3c"/>
+        <circle cx="100" cy="100" r="62" fill="#1b3f8b"/>
+        <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(39,67) scale(0.85)"/>
+        <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(66,42) scale(0.85)"/>
+        <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(100,32) scale(0.95)"/>
+        <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(134,42) scale(0.85)"/>
+        <path d="M0,-10 L2.9,-3.1 L9.5,-3.1 L4.1,1.2 L5.9,8.1 L0,4 L-5.9,8.1 L-4.1,1.2 L-9.5,-3.1 L-2.9,-3.1 Z" fill="#ffd400" transform="translate(161,67) scale(0.85)"/>
+        <text x="100" y="118" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="58" fill="#fff7e3">10</text>
+      </svg>
+
+      <h1 class="cert-title">تتشرف جمعية رسالة بمنح</h1>
+      <p class="cert-sub">شهادة تقدير لمشاركة فعّالة في نشاط تطوعي</p>
+
+      <p class="cert-given-to">بمنح المتطوع/ـة</p>
+      <div class="cert-name" id="certName">اسم المتطوع</div>
+
+      <p class="cert-role">لقب
+        <strong id="certRole">لاعب منتخب البرازيل</strong>
+      </p>
+
+      <p class="cert-desc">
+        وذلك لمشاركته الفعالة في "تحدي البرازيل التطوعي" لنشاط فرز الملابس،
+        وحصوله على نتيجة <strong id="certScoreText">ممتازة</strong>،
+        تقديرًا لجهده والتزامه في خدمة المحتاجين.
+      </p>
+
+      <p class="cert-seal">🇧🇷 💛 💚</p>
+
+      <div class="cert-meta">
+        <span id="certDate">التاريخ</span>
+        <span>جمعية رسالة للأعمال الخيرية</span>
+      </div>
+    </div>
+
+    <div class="cert-actions">
+      <a class="btn btn-outline" href="index.html">⬅️ رجوع للتحدي</a>
+    </div>
+
+    <p class="footer-note">صُنع بـ 💛💚 لأنشطة التطوع · جمعية رسالة</p>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      function formatArabicDate(date) {
+        try {
+          return new Intl.DateTimeFormat('ar-EG', {
+            year: 'numeric', month: 'long', day: 'numeric',
+          }).format(date);
+        } catch (e) {
+          return date.toLocaleDateString();
+        }
+      }
+
+      function init() {
+        let name = '';
+        let percentage = null;
+        let dateStr = '';
+
+        try {
+          name = localStorage.getItem('brazilQuiz_playerName') || '';
+          const pct = localStorage.getItem('brazilQuiz_percentage');
+          percentage = pct !== null ? Number(pct) : null;
+          const savedDate = localStorage.getItem('brazilQuiz_date');
+          dateStr = savedDate ? formatArabicDate(new Date(savedDate)) : formatArabicDate(new Date());
+        } catch (e) {
+          dateStr = formatArabicDate(new Date());
+        }
+
+        const certNameEl = document.getElementById('certName');
+        const certScoreText = document.getElementById('certScoreText');
+        const certDateEl = document.getElementById('certDate');
+
+        if (name) {
+          certNameEl.textContent = name;
+        } else {
+          certNameEl.textContent = 'متطوع/ـة منتخب البرازيل';
+        }
+
+        if (percentage !== null && !Number.isNaN(percentage)) {
+          certScoreText.textContent = `${percentage}%`;
+        } else {
+          certScoreText.textContent = 'ممتازة';
+        }
+
+        certDateEl.textContent = dateStr;
+
+        document.getElementById('printBtn').addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
